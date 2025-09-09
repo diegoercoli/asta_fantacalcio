@@ -1,8 +1,8 @@
 from sqlalchemy.ext.declarative import declarative_base
-
-Base = declarative_base()
 from sqlalchemy import Column, Integer, String, Float, ForeignKey
 from sqlalchemy.orm import relationship
+
+from src.model.Base import Base
 
 
 class Statistica(Base):
@@ -10,8 +10,8 @@ class Statistica(Base):
     Id = Column(Integer, primary_key=True, autoincrement=True)  # surrogate key
     IdCalciatore = Column(Integer, ForeignKey('calciatore.Id'), nullable=False)
     IdStagione = Column(String, ForeignKey('stagione.IdStagione'), nullable=False)
-    R = Column(Float)
-    Rm = Column(Float)
+    R = Column(String)
+    Rm = Column(String)
     Nome = Column(String)
     Squadra = Column(String)
     Pv = Column(Float)

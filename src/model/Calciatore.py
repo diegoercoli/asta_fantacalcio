@@ -1,8 +1,9 @@
 from sqlalchemy.ext.declarative import declarative_base
-
-Base = declarative_base()
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
+
+from src.model.Base import Base
+
 
 class Calciatore(Base):
     __tablename__ = 'calciatore'
@@ -11,3 +12,4 @@ class Calciatore(Base):
     AnnoNascita = Column(Integer, nullable=True)
 
     statistiche = relationship("Statistica", back_populates="calciatore")
+    quotazioni = relationship("Quotazione", back_populates="calciatore")
