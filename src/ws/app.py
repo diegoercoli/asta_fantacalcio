@@ -35,3 +35,15 @@ def create_app(config_name='default'):
         db.create_all()
 
     return app
+
+
+if __name__ == '__main__':
+    # Entry point for running the API directly (python src/ws/app.py or the
+    # IDE Run button). Needs the repo root on PYTHONPATH for the `src....`
+    # imports above to resolve.
+    app = create_app(os.getenv('FLASK_ENV', 'development'))
+    app.run(
+        host=os.getenv('HOST', '0.0.0.0'),
+        port=int(os.getenv('PORT', 5000)),
+        debug=app.config['DEBUG']
+    )

@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+sqlalchemy
+marshmallow
+marshmallow-sqlalchemy
+pandas
+pyarrow
+openpyxl
+scikit-learn
+numpy

@@ -1,5 +1,6 @@
 import glob
 import os
+from pathlib import Path
 from typing import Dict
 
 import pandas as pd
@@ -125,6 +126,9 @@ def __combine_fantacalcio_data(df_stats: Dict[str, Dict[str, pd.DataFrame]],
             pd.DataFrame: Combined DataFrame with all players from all seasons
         """
 
+    if validate_first:
+        __validate_fantacalcio_data(df_stats)
+
     print(f"\n🔗 COMBINING FANTACALCIO DATA (TUTTI SHEETS ONLY)")
     print("=" * 50)
 
@@ -179,7 +183,7 @@ def __combine_fantacalcio_data(df_stats: Dict[str, Dict[str, pd.DataFrame]],
 
 def generate_stats_dataframe(path_stats_files: str) -> pd.DataFrame:
     # Get all Excel files in the folder
-    excel_pattern = os.path.join(path_stats_files, "*.xlsx")
+    excel_pattern = os.path.join(path_stats_files, "Statistiche_*.xlsx")
     excel_files = glob.glob(excel_pattern)
 
     if not excel_files:
@@ -216,9 +220,19 @@ def generate_stats_dataframe(path_stats_files: str) -> pd.DataFrame:
 
         except Exception as e:
             print(f"Error reading {filename}: {str(e)}")
-        return __combine_fantacalcio_data(dataframes, validate_first=True)
+
+    return __combine_fantacalcio_data(dataframes, validate_first=True)
 
 
-df_final_stats = generate_stats_dataframe("../../data/raw/statistiche_italia/")
-print(df_final_stats.head())
+def main():
+    base_path = Path(__file__).resolve().parents[2]
+    df_final_stats = generate_stats_dataframe(str(base_path / "data/raw/statistiche_italia"))
+
+    output_path = base_path / "data/dataframe/stats.parquet"
+    df_final_stats.to_parquet(output_path, engine="pyarrow", index=False)
+    print(f"\n✓ Written {len(df_final_stats)} rows to {output_path}")
+
+
+if __name__ == "__main__":
+    main()
 

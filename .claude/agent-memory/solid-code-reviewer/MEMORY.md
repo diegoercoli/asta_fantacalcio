@@ -1,0 +1,3 @@
+- [Predictor abstraction recommendation](predictor-abstraction.md) — StatisticheService forecasting algorithm is the auction-tuning hotspot and should live behind a Protocol
+- [Quotazione transient-attribute pattern](quotazione-transient-summary.md) — context for the non-persisted statistiche_summary attribute and its correctness pitfalls
+- [Route-layer orchestration pattern](route-orchestration-smell.md) — recurring pattern of routes mutating ORM entities across two services
